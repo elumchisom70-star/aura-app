@@ -1,4 +1,51 @@
-<!DOCTYPE html>
+<!DOCTYPE <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURA</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#7c3aed;color:white;text-align:center;padding:30px 20px;transition:.5s}
+h1{font-size:56px;letter-spacing:8px;margin:10px 0 5px}
+p{font-size:18px;opacity:.9}
+input,textarea{font-size:18px;padding:14px;border:none;border-radius:20px;text-align:center;width:85%;max-width:320px;margin-top:15px;font-family:Arial}
+textarea{height:90px;text-align:left}
+button{margin:10px 5px;background:white;color:#7c3aed;border:none;padding:14px 25px;font-size:18px;border-radius:30px;font-weight:bold}
+.mood{font-size:32px;padding:10px 18px}
+#msg{margin:20px 0;font-size:21px;color:#fde68a;line-height:1.5;min-height:60px}
+h3{margin-top:30px}
+</style>
+</head>
+<body>
+<h1>AURA</h1>
+<p>Your personal space</p>
+<input id="name" placeholder="Type your name">
+<br>
+<button onclick="start()">✨ Motivation</button>
+<button onclick="color()">🎨 Colour</button>
+<div id="msg"></div>
+<h3>How you dey feel?</h3>
+<button class="mood" onclick="mood('happy')">😊</button>
+<button class="mood" onclick="mood('sad')">😢</button>
+<button class="mood" onclick="mood('vex')">😡</button>
+<button class="mood" onclick="mood('tired')">😴</button>
+<h3>📖 My Diary</h3>
+<textarea id="diary" placeholder="Write how your day go..."></textarea>
+<br>
+<button onclick="save()">💾 Save Diary</button>
+<script>
+var quotes=['You are stronger than you think. 💪','Small small, you go reach there. 🌱','Today na your day, shine! ✨','No give up, your time dey come. 🔥','You are loved and you matter. 💜','Believe in yourself! 🌟'];
+var colors=['#7c3aed','#db2777','#0284c7','#059669','#ea580c','#111827'];
+var c=0;
+function getName(){var n=document.getElementById('name').value;return n==''?'Partner':n;}
+function start(){var q=quotes[Math.floor(Math.random()*quotes.length)];document.getElementById('msg').innerText='Welcome, '+getName()+'!\n'+q;}
+function mood(m){var t='';if(m=='happy')t='Yay '+getName()+'! Keep shining! 😊✨';if(m=='sad')t='No cry '+getName()+', I dey here for you. 💜';if(m=='vex')t='Breathe small '+getName()+', e go pass. 🌿';if(m=='tired')t='Rest small '+getName()+', you don try today. 😴💜';document.getElementById('msg').innerText=t;}
+function color(){c=(c+1)%colors.length;document.body.style.background=colors[c];}
+function save(){localStorage.setItem('auraDiary',document.getElementById('diary').value);localStorage.setItem('auraName',document.getElementById('name').value);document.getElementById('msg').innerText='Diary saved! 💾💜';}
+window.onload=function(){var d=localStorage.getItem('auraDiary');if(d)document.getElementById('diary').value=d;var n=localStorage.getItem('auraName');if(n)document.getElementById('name').value=n;};
+</script>
+</body>
+</html>html>
 <html>
 <head>
 <meta charset="UTF-8">
