@@ -1,4 +1,4 @@
-<!DOCTYPE <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -43,45 +43,6 @@ function mood(m){var t='';if(m=='happy')t='Yay '+getName()+'! Keep shining! 😊
 function color(){c=(c+1)%colors.length;document.body.style.background=colors[c];}
 function save(){localStorage.setItem('auraDiary',document.getElementById('diary').value);localStorage.setItem('auraName',document.getElementById('name').value);document.getElementById('msg').innerText='Diary saved! 💾💜';}
 window.onload=function(){var d=localStorage.getItem('auraDiary');if(d)document.getElementById('diary').value=d;var n=localStorage.getItem('auraName');if(n)document.getElementById('name').value=n;};
-</script>
-</body>
-</html>html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AURA</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#7c3aed;color:white;text-align:center;padding:40px 20px}
-h1{font-size:56px;letter-spacing:8px;margin:20px 0 10px}
-p{font-size:18px;opacity:.9}
-input{font-size:20px;padding:14px;border:none;border-radius:30px;text-align:center;width:80%;max-width:300px;margin-top:20px}
-button{margin-top:20px;background:white;color:#7c3aed;border:none;padding:15px 40px;font-size:20px;border-radius:30px;font-weight:bold}
-#msg{margin-top:25px;font-size:22px;color:#fde68a;line-height:1.5}
-</style>
-</head>
-<body>
-<h1>AURA</h1>
-<p>Your personal space</p>
-<input id="name" placeholder="Type your name">
-<br>
-<button onclick="start()">Start</button>
-<div id="msg"></div>
-<script>
-var quotes=[
-'You are stronger than you think. 💪',
-'Small small, you go reach there. 🌱',
-'Today na your day, shine! ✨',
-'No give up, your time dey come. 🔥',
-'You are loved and you matter. 💜',
-'Believe in yourself, Chisom style! 🌟'
-];
-function start(){
-var n=document.getElementById('name').value;
-if(n==''){n='Partner';}
-var q=quotes[Math.floor(Math.random()*quotes.length)];
-document.getElementById('msg').innerText='Welcome, '+n+'!\n'+q;
-}
 </script>
 </body>
 </html>
